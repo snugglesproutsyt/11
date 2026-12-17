@@ -1,0 +1,6 @@
+{
+  "name": "PocketPilot",
+  "description": "An AI assistant that answers your questions and controls your virtual or connected phone through natural conversation.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
