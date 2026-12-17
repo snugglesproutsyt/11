@@ -343,6 +343,25 @@ async function startServer() {
   const app = express();
   app.use(express.json({ limit: "8mb" }));
 
+  app.use("/api", (req, res, next) => {
+    const origin = req.headers.origin;
+    if (
+      origin &&
+      (origin === "capacitor://localhost" ||
+        origin === "http://localhost" ||
+        origin === "https://localhost")
+    ) {
+      res.setHeader("Access-Control-Allow-Origin", origin);
+      res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
+      res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    }
+    if (req.method === "OPTIONS") {
+      res.sendStatus(204);
+      return;
+    }
+    next();
+  });
+
   app.get("/api/health", (_req, res) => {
     res.json({ ok: true });
   });

@@ -1,0 +1,8 @@
+{
+  "appId": "com.pocketpilot.assistant",
+  "appName": "PocketPilot",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}

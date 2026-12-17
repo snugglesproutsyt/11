@@ -20,6 +20,7 @@ const STORAGE_PHONE_KEY = "pocketpilot_phone_state_v1";
 const STORAGE_CHAT_KEY = "pocketpilot_chat_history_v1";
 const STORAGE_WEBHOOK_KEY = "pocketpilot_webhook_url_v1";
 const STORAGE_THEME_KEY = "pocketpilot_theme_v1";
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/+$/, "");
 
 function nowLabel(): string {
   return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -203,7 +204,7 @@ export default function App() {
       setIsSending(true);
 
       try {
-        const res = await fetch("/api/chat", {
+        const res = await fetch(`${API_BASE}/api/chat`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

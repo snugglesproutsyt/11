@@ -1,5 +1,7 @@
 export type GeminiVoiceName = "Kore" | "Puck" | "Zephyr" | "Fenrir" | "Charon";
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/+$/, "");
+
 let activeAudio: HTMLAudioElement | null = null;
 
 export function stopSpeaking() {
@@ -25,7 +27,7 @@ export async function speakWithGeminiTts(
   onStateChange?.(true);
 
   try {
-    const res = await fetch("/api/tts", {
+    const res = await fetch(`${API_BASE}/api/tts`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: clean, voice }),
@@ -130,7 +132,7 @@ export async function startAudioCommandRecorder(): Promise<AudioRecorderHandle> 
         reader.readAsDataURL(blob);
       });
 
-      const res = await fetch("/api/transcribe", {
+      const res = await fetch(`${API_BASE}/api/transcribe`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
